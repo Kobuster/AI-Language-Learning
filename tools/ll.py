@@ -861,13 +861,17 @@ def cmd_update(args):
     present = [p for p in ENGINE_PATHS if subprocess.run(
         ["git", "-C", str(ROOT), "cat-file", "-e", f"FETCH_HEAD:{p}"],
         capture_output=True).returncode == 0]
+    # what differs between the working tree and the template, before replacing it
+    changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-status", "FETCH_HEAD", "--",
+                              *present], capture_output=True, text=True).stdout.strip()
     subprocess.run(["git", "-C", str(ROOT), "checkout", "FETCH_HEAD", "--", *present], check=True)
-    diff = subprocess.run(["git", "-C", str(ROOT), "status", "--short", "--", *present],
-                          capture_output=True, text=True).stdout
-    print(diff or "already up to date")
-    if diff:
-        print("Review, run `tools/test_ll.py` and `ll.py check`, then commit "
-              "(`Update engine from template`).")
+    if not changed:
+        print("already up to date")
+        return
+    print("replaced from the template (local changes to these files are gone; git has them):")
+    print(changed)
+    print("Review, run `tools/test_ll.py` and `ll.py check`, then commit "
+          "(`Update engine from template`).")
 
 
 def cmd_state(args):
