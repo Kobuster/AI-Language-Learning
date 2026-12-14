@@ -1,0 +1,4 @@
+# hunk headers show the markdown heading a change sits under
+*.md diff=markdown
+# the event log is append-only: a merge keeps both sides' lines, never loses evidence
+data/events.jsonl merge=union
