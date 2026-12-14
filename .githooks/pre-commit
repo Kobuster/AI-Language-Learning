@@ -1,0 +1,8 @@
+#!/bin/sh
+# Warns, never blocks. Enable once per clone: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel)
+python3 "$root/tools/ll.py" check
+if git diff --cached --name-only | grep -q '^tools/'; then
+  python3 "$root/tools/test_ll.py" >/dev/null 2>&1 || echo "  ⚠ tools/test_ll.py fails"
+fi
+exit 0
