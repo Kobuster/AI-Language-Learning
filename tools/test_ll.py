@@ -276,5 +276,137 @@ class Helpers(unittest.TestCase):
         self.assertEqual(body, "# T\n")
 
 
+class Ladder(unittest.TestCase):
+    """docs/system.md §13: help levels, and what each judging setting makes of them."""
+
+    def a(self, result, help_, **kw):
+        return dict(type="attempt", item="a", atom="core", result=result, help=help_, cold=True, **kw)
+
+    def test_grades_per_setting(self):
+        cases = {  # help: (lenient, standard, strict) for a correct final answer
+            "none": ("pass", "pass", "pass"),
+            "flag": ("pass", "mistake", "error"),
+            "locate": ("mistake", "error", "error"),
+            "name": ("mistake", "error", "error"),
+            "clue": ("error", "error", "error"),
+            "told": ("error", "error", "error"),
+        }
+        for h, want in cases.items():
+            for judging, g in zip(("lenient", "standard", "strict"), want):
+                self.assertEqual(ll.grade(self.a("pass", h), judging), g, (h, judging))
+
+    def test_wrong_final_answer_is_always_an_error(self):
+        for judging in ("lenient", "standard", "strict"):
+            self.assertEqual(ll.grade(self.a("fail", ["flag", "locate"]), judging), "error")
+
+    def test_path_counts_its_last_rung(self):
+        self.assertEqual(ll.help_level({"help": ["flag", "locate", "clue"]}), "clue")
+
+    def test_history_without_help_keeps_its_meaning(self):
+        self.assertEqual(ll.grade({"type": "attempt", "result": "pass"}), "pass")
+        self.assertEqual(ll.grade({"type": "attempt", "result": "fail"}), "error")
+
+    def test_mistake_holds_the_box(self):
+        events = [ev(9, type="base", item="a", box=2), ev(9, **self.a("pass", "flag"))]
+        self.assertEqual(run(events).ist["a"].box, 2)                       # standard: holds
+        self.assertEqual(ll.Replay({"a": FakeItem("a")}, {}, events, "lenient").ist["a"].box, 3)
+        self.assertEqual(ll.Replay({"a": FakeItem("a")}, {}, events, "strict").ist["a"].box, 1)
+
+    def test_mistake_keeps_the_atom_open(self):
+        rp = run([ev(9, type="base", item="a", box=2),
+                  ev(9, type="attempt", item="a", atom="c1", result="pass", help="flag", cold=True)])
+        self.assertEqual(rp.ist["a"].atoms["c1"], "mistake")
+
+    def test_mistake_blocks_graduation(self):
+        events = [ev(9, type="base", item="a", box=4),
+                  ev(9, type="attempt", item="a", atom="c1", result="pass", help="none", cold=True),
+                  ev(9, type="attempt", item="a", atom="c2", result="pass", help="flag", cold=True),
+                  ev(9, **self.a("pass", "none"))]
+        self.assertEqual(run(events).ist["a"].box, 4)
+
+    def test_lexeme_mistake_holds_level_and_stays_open(self):
+        rp = run([ev(9, type="base", lex="w", level="known"),
+                  ev(9, type="attempt", lex="w", result="pass", help="flag", cold=True, form="translate")],
+                 lex=("w",))
+        self.assertEqual(rp.lst["w"].level, "known")
+        self.assertTrue(rp.lst["w"].open_fail)
+
+    def test_untaught_counts_for_nothing(self):
+        rp = run([ev(9, type="base", item="a", box=2),
+                  ev(9, type="attempt", item="a", atom="core", result="fail", help="told",
+                     cold=True, untaught=True)])
+        self.assertEqual(rp.ist["a"].box, 2)
+        self.assertEqual(len(rp.untaught), 1)
+
+    def test_help_path_must_climb(self):
+        self.assertIsNone(ll.help_problem(["flag", "name", "told"]))
+        self.assertIsNotNone(ll.help_problem(["name", "flag"]))
+        self.assertIsNotNone(ll.help_problem("hint"))
+
+
+class Judge(unittest.TestCase):
+    def kind(self, said, correct):
+        return ll.compare(said, correct)[0]
+
+    def test_kinds(self):
+        self.assertEqual(self.kind("Está bien.", "Está bien."), "match")
+        self.assertEqual(self.kind("está bien.", "Está bien."), "case only")
+        self.assertEqual(self.kind("Está bien", "Está bien."), "punctuation only")
+        self.assertEqual(self.kind("Esta bien.", "Está bien."), "accents only")
+        self.assertEqual(self.kind("bien está", "está bien"), "word order")
+        self.assertEqual(self.kind("la casa es bueno", "la casa es buena"), "one character")
+        self.assertEqual(self.kind("el casa es bueno", "la casa es buena"), "2 word(s) differ")
+
+    def test_best_of_several_keys(self):
+        kind, _, key = ll.judge_one({"said": "Me llamo Ana", "correct": ["Soy Ana", "Me llamo Ana"]},
+                                    "standard")
+        self.assertEqual((kind, key), ("match", "Me llamo Ana"))
+
+    def test_one_character_names_the_word(self):
+        self.assertEqual(ll.compare("tengo hambre y sed", "tengo hambre y sed")[0], "match")
+        self.assertIn("bueno → buena", ll.compare("la casa es bueno", "la casa es buena")[1])
+
+
+class Settings(unittest.TestCase):
+    TEXT = "# X\n\n## Settings\n\n- judging: strict\n- pace: gentle\n- tone: loud\n\n## Notes\n"
+
+    def test_parse_with_defaults_and_problems(self):
+        sett, probs = ll.settings(self.TEXT)
+        self.assertEqual(sett["judging"], "strict")
+        self.assertEqual(sett["pace"], "gentle")
+        self.assertEqual(sett["tone"], ll.DEFAULT_SETTINGS["tone"])     # bad value: default kept
+        self.assertEqual(len(probs), 1)
+
+    def test_presets_cover_every_prompt_setting(self):
+        for name, p in ll.PRESETS.items():
+            self.assertEqual(set(p), set(ll.PROMPT_KEYS), name)
+            for k, v in p.items():
+                self.assertIn(v, ll.SETTINGS[k])
+
+    def test_preset_is_recognised_not_stored(self):
+        self.assertEqual(ll.preset_of(dict(ll.PRESETS["advanced"], updates="off")), "advanced")
+        self.assertEqual(ll.preset_of(dict(ll.PRESETS["advanced"], tone="blunt")), "custom mix")
+
+    def test_every_setting_has_its_prompt_part(self):
+        self.assertEqual(ll.prompt_problems(), [])   # also: CLAUDE.md is current
+
+    def test_write_settings_round_trip(self):
+        import tempfile
+        old = ll.LANGUAGE
+        with tempfile.TemporaryDirectory() as d:
+            ll.LANGUAGE = Path(d) / "LANGUAGE.md"
+            ll.LANGUAGE.write_text("# X\n\n## Notes\n\nfree text\n", encoding="utf-8")
+            try:
+                ll.write_settings({"judging": "lenient"})
+                ll.write_settings({"judging": "strict", "pace": "brisk"})
+                text = ll.LANGUAGE.read_text(encoding="utf-8")
+                sett, probs = ll.settings(text)
+                self.assertEqual((sett["judging"], sett["pace"], probs), ("strict", "brisk", []))
+                self.assertEqual(text.count("- judging:"), 1)
+                self.assertIn("free text", text)
+            finally:
+                ll.LANGUAGE = old
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
