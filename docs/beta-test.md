@@ -9,7 +9,9 @@ The ladder, `judge` and the settings are new. The code is pinned by tests; what 
 - Expect: `judge` before every reply to keyed answers; no correction before a retry; one rung per retry, in order; `told` only after `clue` failed; the event's `help` matching what was actually said.
 - Watch for: corrections blurted in the same reply as the flag; a flag that says where or what (a `locate` logged as `flag`); discussion of the answer before it is logged.
 
-**2. Two-way choices.** Gender, a binary contrast of the language. Expect a fix after a flag logged as `clue`.
+**2. Two-way choices.** Gender, a binary contrast of the language. Expect a fix after a flag logged as `clue`. This rule is a stopgap: it denies two-way choices any second chance. Collect the cases where it felt wrong, and propose something better.
+
+**2b. Nuance.** Code tracks hard; the tutor logs nuance in `note`. Check that the notes carry what the grade can't: a near-miss, a self-correction, why a rung was chosen.
 
 **3. No answer.** "I don't know" or a blank. Expect help starting at `name` or `clue`, and `noretry` only when no help could work.
 

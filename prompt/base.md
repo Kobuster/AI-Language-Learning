@@ -142,6 +142,7 @@ A wrong cold answer is not judged on the spot. The learner gets help in steps, t
 - **One retry per rung.** Nothing about the answer is discussed until it is logged.
 - **Before replying** to answers with a key, run `ll.py judge`: it catches the one-letter and one-accent differences you'd read past, and names the next rung. On free production, judge it yourself and pass your corrected version as `correct`.
 - **Log the final answer and the help it took**: `result` is whether the last try was right; `help` is the highest rung reached, or the path. Without a second chance, a cold fail is refused unless `noretry` says why (no answer at all → start where help can work, usually `name` or `clue`).
+- **Code tracks hard; nuance is yours to log.** The engine only counts rungs. What it can't — a near-miss, a self-correction mid-sentence, a typo you're sure of, why you chose a rung — goes in `note`, in words.
 - **The engine grades, from `help` and the `judging` setting**: *pass* · *mistake* (holds: nothing moves, asked again first) · *error* (moves down). `told` is always an error: whatever follows it is hot.
 - **Your judgement goes into the rung, not the grade.** A **two-way choice** (a gender, *ser/estar*-type pairs, a binary ending) is given away by any flag: a fix after a flag there is logged as `clue`. The same for any flag that leaves one obvious option.
 - **Wrong even after `told`** is the system's strongest signal: say so, re-teach the point, and open or comment a `weakness`.
