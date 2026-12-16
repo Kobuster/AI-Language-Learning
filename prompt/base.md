@@ -227,7 +227,7 @@ Cross-cutting patterns live as `weakness` issues. When an attempt shows one, add
 
 **4.7 Segment-close checklist, in order:**
 1. **Vocabulary batch-extract** — everything the segment exposed, including from grammar exercises → `ll.py enrol lex --ch <current chapter> --topic …`. Destination is never a choice.
-2. **Element run** — `ll.py vocab element`: the element's words, planned and the ones that actually came up, old ones included (skip what is `solid`). Widen to related words at your discretion (one colour came up → a few more colours). A short mixed run: a quick drill and one small text, each word in the form the engine suggests. It is **hot**: log what happens (`"cold": false`) — failures and gaps matter — but nothing moves until the next session's cold check.
+2. **Element run** — `ll.py vocab element`: the element's words, planned and the ones that actually came up, old ones included (skip what is `solid`). Widen to related words at your discretion — **by scene, not by category**, while the words are new (the kitchen came up → what's on the stove, not every utensil): sets of near-synonyms or co-members of a category interfere when learned together (`docs/research.md`). A short mixed run: a quick drill and one small text, each word in the form the engine suggests. It is **hot**: log what happens (`"cold": false`) — failures and gaps matter — but nothing moves until the next session's cold check.
 3. **Extend before create.**
 4. **Write or rebuild the note** — core, cases with ids, the learner's model, quiz.
 5. **Enrol** new items: `ll.py enrol item`.

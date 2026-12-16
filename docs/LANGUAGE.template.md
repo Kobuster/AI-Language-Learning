@@ -1,6 +1,6 @@
 # {{LANGUAGE}}
 
-This file holds what is particular to this course. `CLAUDE.md` holds what is the same for every language, and `ll.py update` replaces it from the template; this file is never touched by an update. Onboarding fills it (`docs/onboarding.md`); add to it as preferences emerge.
+This file holds what is particular to this course. `CLAUDE.md` holds what is the same for every language, assembled from the template's `prompt/` parts and the settings below; this file is never touched by an update. Onboarding fills it (`docs/onboarding.md`); add to it as preferences emerge.
 
 ## Language
 

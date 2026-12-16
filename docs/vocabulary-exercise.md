@@ -22,7 +22,7 @@ The default exercise over the vocabulary in play. For more variety: `docs/activi
 2. **First cold check** of what was taught or met hot since its last cold test. This is where levels move for the first time.
 3. **The oldest topic.** Every term has a topic that crosses chapters. The text is built around the topic.
 
-**At every element close** (segment, reading, satellite), a **vocabulary run**: `ll.py vocab element` gives the element's words — planned and the ones that actually came up, old ones included — and related words of the same topic, at the tutor's discretion (a colour came up: a few more colours). A quick drill and a short text. It is **hot**: it logs failures and gaps, moves no levels; the cold check comes in the next session.
+**At every element close** (segment, reading, satellite), a **vocabulary run**: `ll.py vocab element` gives the element's words — planned and the ones that actually came up, old ones included — and related words of the same topic, at the tutor's discretion — widened **by scene, not by category** while they are new (the kitchen came up: what's on the stove, not every utensil), because words from one category learned together interfere (`docs/research.md`, *Vocabulary*). Category sets and contrast drills are for words already known. A quick drill and a short text. It is **hot**: it logs failures and gaps, moves no levels; the cold check comes in the next session.
 
 **The engine suggests the form**: `new` → read · `familiar` → directed production (translate, rapid-fire drill) · `known` → free writing · open fail → directed production again · `contrast` tag → minimal-pair drill against its partner.
 

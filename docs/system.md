@@ -1,6 +1,6 @@
 # The review system — rules and reasons
 
-The rules live in code (`tools/ll.py`) and the tests pin them (`tools/test_ll.py`). This note keeps the **why**. It grew out of a first course (Colombian Spanish) run since mid-2026, first in Basic Memory notes and then in git; where a rule has a history, it comes from there.
+The rules live in code (`tools/ll.py`) and the tests pin them (`tools/test_ll.py`). This note keeps the **why**; the evidence the rules rest on is in `docs/research.md`. It grew out of a first course (Colombian Spanish) run since mid-2026, first in Basic Memory notes and then in git; where a rule has a history, it comes from there.
 
 ## 1. What is written and what is computed
 
@@ -76,6 +76,8 @@ Where the rules above don't say enough, the engine decides:
 3. A `new` term produced cold moves one level, not two.
 4. Graduation needs the **last** cold result of every case to be a pass.
 5. Events with an `origin` (imported history) give dates and atoms but never move boxes; state starts from their `base` events.
+6. An attempt without `help` (history from before the ladder) reads as it did then: a pass was unaided, a fail was corrected (`told`). Old logs replay to the same state under every `judging` setting.
+7. `help` as a path counts its last rung.
 
 ## 10. Module gate
 
@@ -84,3 +86,41 @@ Non-blocking: it reports, never stops. Items of the module at box-2 or above, ev
 ## 11. Retained lesson
 
 When the prompt and the code clash, precedence doesn't excuse you from reading why they clash. A clash marks something half-changed, not who outranks whom.
+
+## 12. Settings
+
+The learner chooses how the tutor works: `instructions` (teaching · mixed · target language), `explanations` (full · standard · brief), `judging` (lenient · standard · strict), `pace` (gentle · standard · brisk), `tone` (encouraging · plain · blunt), and `updates` (standard · custom · off). Three presets set the first five at once — beginner, intermediate, advanced; intermediate is the default, and "let's figure it out as we go" starts there.
+
+**The prompt is swapped for real.** `CLAUDE.md` is assembled from `prompt/base.md` and one file per chosen value (`ll.py prompt`, run by `set` and `update`). A prompt that held all variants and told the tutor which to follow invites mixing them; a passage printed in a tool's output weighs less than the instructions file. So only the chosen passages exist in `CLAUDE.md`, marked *(setting · …)*. A change mid-chat takes full effect in the next chat; `set` prints the new passage to follow until then and tells the learner so.
+
+**Where they live.** As lines in `LANGUAGE.md` (`- judging: standard`), not JSON: a learner who edits the file in GitHub's web editor can't break a Markdown line the way a missing comma breaks JSON. The preset is **recognised, not stored** — `ll.py settings` says which preset the lines match, or *custom mix* — because a stored preset name and the lines it set can drift apart.
+
+**What code does with them.** `judging` changes the scoring of every attempt, past ones included: the log keeps what happened (the final answer and the help it took) and the engine re-grades it, so changing the setting rescores the history consistently. `pace` sets the draw size (4 · 6 · 8). The rest only swap passages.
+
+**Updates.** `standard`: `update` replaces the engine, docs and prompt parts from the template and rebuilds `CLAUDE.md`. `custom`: for a course that has changed its own engine or prompt parts, `update` is a git merge instead, and every conflict is decided with the learner; the first merge needs `--allow-unrelated-histories`, because a repository made from a template shares no history with it, so every file that differs on both sides comes up once. `CLAUDE.md` never conflicts: it is rebuilt. `off`: no updates and no offers. The template version is recorded in `config.json`; the briefing compares it with the template's latest commit and the tutor offers the update — never runs it unasked.
+
+## 13. Help, mistakes and errors
+
+**The problem.** One misreading cost a box, and the only second chance was talking the tutor into a pass — which made the evidence worthless.
+
+**The ladder.** A wrong cold answer gets help in rungs, least first: `flag` (something is wrong here) · `locate` (where) · `name` (what kind) · `clue` (a pointer to the form) · `told` (the form). The tutor logs the final answer (`result`) and the help it took (`help`, a rung or the path). The rungs condense Aljaafreh & Lantolf's regulatory scale (`docs/research.md`).
+
+**Grading is code.** From `help` and `judging`:
+
+| help → | none | flag | locate | name | clue | told |
+|---|---|---|---|---|---|---|
+| lenient | pass | pass | mistake | mistake | error | error |
+| standard | pass | mistake | error | error | error | error |
+| strict | pass | error | error | error | error | error |
+
+A wrong final answer is an error whatever the help. **A mistake holds**: no box or level moves, and the atom (or word) stays open, so it is asked again first. It never counts towards graduation. `told` is always an error because whatever follows it is hot.
+
+**Judgement is the tutor's**, and goes into the rung: on a two-way choice any flag gives the answer away, so a fix after it is logged as `clue`. Code holds the foundation, the tutor the close calls — and the close calls stay visible in the log.
+
+**Gates.** `ev` refuses a cold attempt without `help`, and a cold fail at `none` without `noretry` (the learner had no second chance). This can't stop a tutor from blurting a correction in the same reply — the engine doesn't see the chat — but it makes the ladder impossible to skip silently. At close, the ladder report shows the session's rungs and grades, ladders that started above `flag`, and anything still wrong after `told`, the strongest signal there is.
+
+**`judge` before replying.** For answers with a key, the tutor runs `judge` before it replies: it compares `said` with `correct` (or a list of accepted answers) and names the difference — case only, punctuation only, accents only, word order, one character, or the words that differ — and the next rung. Code is reliable at what a reader skims past: a missing accent, one wrong letter in a long sentence. It decides nothing: one letter is often real grammar, and *accents only* may be a keyboard (`void`). On free production there is no key; the tutor passes its corrected version as `correct`, which makes its own correction explicit. `judge` writes nothing and costs one call per graded step.
+
+**Untaught.** A form the learner reaches for that was never taught (Edge's *attempts*) is logged `untaught`: it counts for nothing and shows what the learner is reaching for.
+
+**Beta.** The ladder and `judge` are new; `docs/beta-test.md` says how they are being tested.
