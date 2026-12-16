@@ -276,6 +276,12 @@ class Helpers(unittest.TestCase):
         self.assertEqual(body, "# T\n")
 
 
+class InlineLists(unittest.TestCase):
+    def test_inline_lists_in_frontmatter(self):
+        fm, _ = ll.parse_frontmatter("---\nsources: []\ntags: [a, 'b c']\n---\nx")
+        self.assertEqual((fm["sources"], fm["tags"]), ([], ["a", "b c"]))
+
+
 class Ladder(unittest.TestCase):
     """docs/system.md §13: help levels, and what each judging setting makes of them."""
 

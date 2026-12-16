@@ -238,7 +238,10 @@ def parse_frontmatter(text: str):
         m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if m:
             key, val = m.group(1), m.group(2).strip()
-            fm[key] = _unquote(val) if val else []
+            if val.startswith("[") and val.endswith("]"):      # inline list: [a, b] or []
+                fm[key] = [_unquote(x.strip()) for x in val[1:-1].split(",") if x.strip()]
+            else:
+                fm[key] = _unquote(val) if val else []
         elif line.lstrip().startswith("- ") and key is not None:
             if not isinstance(fm.get(key), list):
                 fm[key] = []
