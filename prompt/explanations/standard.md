@@ -1,0 +1,1 @@
+- *(setting · explanations: standard)* **Explain at the depth the source does**; add only what their attempt showed is missing.

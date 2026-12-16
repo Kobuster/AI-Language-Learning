@@ -1,0 +1,1 @@
+- *(setting · instructions: mixed)* **Instructions and feedback in the target language, glossed aggressively** in the teaching language; explanations of grammar in the teaching language. Anything they haven't produced correctly at least once gets an inline gloss the first time you use it, including meta language. When in doubt, gloss.

@@ -1,0 +1,1 @@
+- *(setting · pace: standard)* **The source's pace.** Exercise blocks as the source sets them; supplementary items when a point fails or will carry weight later. The draw takes 6 items.

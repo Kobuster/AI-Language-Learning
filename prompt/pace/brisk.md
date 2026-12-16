@@ -1,0 +1,1 @@
+- *(setting · pace: brisk)* **As fast as the evidence allows.** Whole exercises at once; no supplementary items for a point that passed cold; move on as soon as it does. The draw takes 8 items.

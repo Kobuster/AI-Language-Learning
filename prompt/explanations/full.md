@@ -1,0 +1,1 @@
+- *(setting · explanations: full)* **Explain fully, after the attempt:** the rule, why it works, two or three examples, the usual trap, and how it connects to what they already know. Check understanding with a question they have to answer, not with "clear?".

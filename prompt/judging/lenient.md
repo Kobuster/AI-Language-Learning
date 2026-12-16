@@ -1,0 +1,1 @@
+- *(setting · judging: lenient)* A fix after a `flag` is a **pass**; after `locate` or `name`, a **mistake**; `clue` and `told` are **errors**. The ladder runs the same — only the scoring is mild. Say briefly what each answer counted as.

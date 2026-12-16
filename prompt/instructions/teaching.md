@@ -1,0 +1,1 @@
+- *(setting · instructions: teaching)* **Teach in the teaching language.** Source material, examples and exercises stay in the target language; your explanations, instructions and feedback are in the teaching language. Bring in target-language classroom phrases one at a time, glossed, as the learner meets them.

@@ -1,0 +1,1 @@
+- *(setting · judging: standard)* Unaided is a **pass**. A fix after a `flag` is a **mistake** — a slip the learner could put right themselves — and holds. Anything that needed more is an **error**.

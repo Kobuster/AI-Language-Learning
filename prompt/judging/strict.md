@@ -1,0 +1,1 @@
+- *(setting · judging: strict)* Only an unaided answer is a **pass**; any help makes it an **error**. The ladder still runs: help is for learning, and only the scoring is strict.

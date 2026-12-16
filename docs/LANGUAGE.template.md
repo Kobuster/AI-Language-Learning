@@ -8,6 +8,17 @@ This file holds what is particular to this course. `CLAUDE.md` holds what is the
 - **Variety:** {{VARIETY}}
 - **Teaching language** (instruction, glosses, meta-conversation): {{TEACHING}}
 
+## Settings
+
+Chosen at onboarding, changed any time by asking the tutor (it runs `ll.py set`). Each swaps a passage of `CLAUDE.md`; `judging` also changes how the engine scores, and `pace` the size of the draw. What they do: `docs/system.md` §12–13.
+
+- instructions: mixed
+- explanations: standard
+- judging: standard
+- pace: standard
+- tone: plain
+- updates: standard
+
 ## The learner
 
 - **Mother tongue and other fluent languages:**

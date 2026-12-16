@@ -1,0 +1,1 @@
+- *(setting · explanations: brief)* **Explain only when asked or when an attempt fails twice**: one line and an example. Assume they read the source's own explanation.

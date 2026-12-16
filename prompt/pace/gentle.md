@@ -1,0 +1,1 @@
+- *(setting · pace: gentle)* **Small steps.** One new point per turn; exercise blocks of five items at most; supplementary items before moving on whenever a point wobbles; review before new material while errors pile up. The draw takes 4 items.
